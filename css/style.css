@@ -1,0 +1,177 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at bottom, #0d1b2a 0%, #000 100%);
+  font-family: 'Poppins', sans-serif;
+  color: white;
+}
+
+/* Pantalla de bienvenida */
+#welcome-screen {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #00111f, #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+}
+
+.welcome-text {
+  color: #fff;
+  font-size: 2em;
+  text-align: center;
+  white-space: pre-line;
+  text-shadow: 0 0 10px #ff99cc;
+  font-family: "Poppins", sans-serif;
+}
+
+#sky {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+}
+
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.header-text {
+  position: absolute;
+  top: 5%;
+  width: 100%;
+  text-align: center;
+  font-size: 2.5em;
+  font-weight: bold;
+  text-shadow: 0 0 20px #fff, 0 0 40px #ff0080;
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff, 0 0 20px #ff0080; }
+  to { text-shadow: 0 0 30px #fff, 0 0 60px #ff66cc; }
+}
+
+.moon {
+  position: absolute;
+  top: 15%;
+  right: 10%;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle at 30% 30%, #fff, #ddd 70%);
+  border-radius: 50%;
+  box-shadow: 0 0 30px #fff;
+  animation: pulse 4s infinite alternate;
+}
+
+@keyframes pulse {
+  from { box-shadow: 0 0 20px #fff; }
+  to { box-shadow: 0 0 60px #fff; }
+}
+
+/* Mensaje inferior como cinta deslizante */
+.bottom-text-wrapper {
+  position: absolute;
+  bottom: 5%;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.bottom-text {
+  display: inline-block;
+  font-size: 1.2em;
+  padding-left: 100%; /* inicia fuera de pantalla */
+  animation: scrollText 15s linear infinite;
+  text-shadow: 0 0 10px #fff;
+}
+
+@keyframes scrollText {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-100%); }
+}
+
+.love-message {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  text-align: center;
+  font-size: 1.5em;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 1s;
+  text-shadow: 0 0 15px #ff69b4;
+}
+
+#musicBtn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 50%;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 1.5em;
+  color: white;
+  transition: background 0.3s;
+  z-index: 10;
+}
+
+#musicBtn:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.footer-text {
+  position: absolute;
+  bottom: 1%;
+  width: 100%;
+  text-align: center;
+  font-size: 0.9em;
+  color: #bbb;
+  opacity: 0.7;
+}
+
+/* corazones flotantes */
+.heart {
+  position: fixed;
+  color: rgba(255, 105, 180, 0.5);
+  font-size: 20px;
+  animation: floatUp 8s linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+.center-gif-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1; /* detrás de todo */
+  pointer-events: none; /* no bloquea clics */
+  width: 50vw; /* ocupa la mitad de la pantalla horizontal */
+  max-width: 600px; /* límite máximo */
+  height: auto;
+}
+
+.center-gif {
+  width: 100%;
+  height: auto;
+  opacity: 0.3; /* semitransparente */
+  border-radius: 15px;
+}
